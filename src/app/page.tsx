@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const posts = await getAllPosts("posts");
+  const posts = await getAllPosts();
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">

@@ -1,23 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function getPostBySlug(slug: string) {
-  const posts = await getAllPosts("");
-  return Array.isArray(posts)
-    ? posts.find((post) => post.slug === slug)
-    : undefined;
-}
-
 // SSG: gera as rotas estáticas no momento do build
 export async function generateStaticParams() {
-  const posts = await getAllPosts("");
-  return Array.isArray(posts) ? posts.map((post) => ({ slug: post.slug })) : [];
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ slug: post.slug }));
 }
 
 // SEO dinâmico por artigo

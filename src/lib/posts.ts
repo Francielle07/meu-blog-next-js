@@ -6,7 +6,6 @@ export interface Post {
     author: string;
     publishedAt: string;
     readingTime: string;
-
 }
 
 const POSTS: Post[] = [
@@ -16,7 +15,7 @@ const POSTS: Post[] = [
         excerpt: "Aprenda como utilizar Server Components na prática com o App Router do Next.js.",
         content: [
             "No App Router do Next.js, os Server Components são renderizados no servidor e enviados para o cliente como HTML. Isso significa que você pode utilizar recursos do servidor, como acesso a banco de dados, sem precisar enviar dados sensíveis para o cliente.",
-            "Para criar um Server Component, basta criar um arquivo com a extensão .server.tsx ou .server.jsx. Esses componentes podem importar outros componentes, mas não podem importar componentes do cliente.",
+            "No App Router, os componentes já são Server Components por padrão, sem precisar de extensão especial. Eles podem importar Client Components (marcados com 'use client') para adicionar interatividade onde for necessário.",
             "Além disso, os Server Components podem ser utilizados em conjunto com os Client Components, permitindo que você crie aplicações híbridas que aproveitam o melhor dos dois mundos."
         ],
         author: "EBAC",
@@ -37,6 +36,10 @@ const POSTS: Post[] = [
     }
 ];
 
-export function getAllPosts(slug: string): Promise<Post | undefined> {
-    return Promise.resolve(POSTS.find(post => post.slug === slug));
+export async function getAllPosts(): Promise<Post[]> {
+    return POSTS;
+}
+
+export async function getPostBySlug(slug: string): Promise<Post | undefined> {
+    return POSTS.find((post) => post.slug === slug);
 }
